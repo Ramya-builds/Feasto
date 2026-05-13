@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New restaurant — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <div class="feasto-nav-actions">
+                <span class="feasto-pill">Admin</span>
+                <a class="btn btn-ghost" href="{% url 'open_show_restaurant' %}">All restaurants</a>
+            </div>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Add a restaurant</h1>
+        </section>
+
+        <div class="feasto-form-card" style="max-width: 520px;">
+            <h2>Details</h2>
+            <form action="{% url 'add_restaurant' %}" method="POST" class="feasto-form-stack">
+                {% csrf_token %}
+                <div class="feasto-field">
+                    <label for="name">Restaurant name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="feasto-field">
+                    <label for="picture">Picture URL</label>
+                    <input type="url" id="picture" name="picture" placeholder="https://…">
+                </div>
+                <div class="feasto-field">
+                    <label for="cuisine">Cuisine</label>
+                    <input type="text" id="cuisine" name="cuisine">
+                </div>
+                <div class="feasto-field">
+                    <label for="rating">Rating</label>
+                    <input type="number" id="rating" name="rating" min="0" max="5" step="0.5" required>
+                </div>
+                <div class="feasto-admin-actions" style="margin-top: 0;">
+                    <button type="submit" class="btn btn-primary">Add restaurant</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

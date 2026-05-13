@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in failed — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto</a>
+        </header>
+        <section class="feasto-hero">
+            <h1>Sign in failed</h1>
+            <p>Check your username and password, then try again.</p>
+        </section>
+        <p class="feasto-empty"><a href="{% url 'open_signin' %}">Back to sign in</a></p>
+    </div>
+</body>
+</html>

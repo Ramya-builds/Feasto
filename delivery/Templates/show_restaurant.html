@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants — Feasto Admin</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <div class="feasto-nav-actions">
+                <span class="feasto-pill">Admin</span>
+                <a class="btn btn-ghost" href="{% url 'open_add_restaurant' %}">Add restaurant</a>
+            </div>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>All restaurants</h1>
+        </section>
+
+        {% if restaurantList %}
+        <div class="feasto-table-wrap">
+            <table class="feasto-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Picture</th>
+                        <th>Cuisine</th>
+                        <th>Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in restaurantList %}
+                    <tr>
+                        <td><strong>{{ r.name }}</strong></td>
+                        <td><img src="{{ r.picture }}" alt=""></td>
+                        <td>{{ r.cuisine }}</td>
+                        <td><span class="feasto-badge">★ {{ r.rating }}</span></td>
+                        <td>
+                            <div class="feasto-op-stack">
+                                <a href="{% url 'open_update_restaurant' r.id %}">Update info</a>
+                                <a href="{% url 'open_update_menu' r.id %}">Update menu</a>
+                                <a href="{% url 'delete_restaurant' r.id %}" class="danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="feasto-empty">No restaurants yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

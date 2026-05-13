@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <span class="feasto-pill">Admin</span>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Restaurant dashboard</h1>
+            <p>Add venues or manage the full list.</p>
+        </section>
+
+        <div class="feasto-form-card" style="max-width: 420px;">
+            <h2>Quick actions</h2>
+            <div class="feasto-admin-actions" style="margin-top: 0;">
+                <a class="btn btn-primary" href="{% url 'open_add_restaurant' %}">Add new restaurant</a>
+                <a class="btn btn-ghost" href="{% url 'open_show_restaurant' %}">Show restaurants</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

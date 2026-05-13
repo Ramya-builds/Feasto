@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order summary — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto</a>
+            <span class="feasto-pill">{{ username }}</span>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Thank you, {{ username }}!</h1>
+            <p>Your order will be delivered to the address on your account.</p>
+        </section>
+
+        <p class="feasto-card-desc" style="margin-bottom: 1rem;"><strong>Delivery address</strong><br>{{ customer.address }}</p>
+
+        {% if cart_items %}
+        <div class="feasto-table-wrap">
+            <table class="feasto-table">
+                <thead>
+                    <tr><th>Item</th><th>Price</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td class="feasto-price">₹{{ item.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="feasto-total">
+            <span>Total paid</span>
+            <strong>₹{{ total_price }}</strong>
+        </div>
+        <div class="feasto-admin-actions">
+            <a class="btn btn-primary" href="{% url 'view_menu' cart_items.0.restaurant.id username %}">Back to menu</a>
+            <a class="btn btn-ghost" href="{% url 'say-hello' %}">Home</a>
+        </div>
+        {% else %}
+        <a class="btn btn-ghost" href="{% url 'say-hello' %}">Back to home</a>
+        {% endif %}
+    </div>
+</body>
+</html>

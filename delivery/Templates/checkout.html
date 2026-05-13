@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <span class="feasto-pill">{{ username }}</span>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Checkout</h1>
+            <p>Welcome, {{ username }}.</p>
+        </section>
+
+    {% if error %}
+    <p class="feasto-empty" style="color: #ffb4a8;">{{ error }}</p>
+    {% else %}
+
+    <div class="feasto-table-wrap">
+    <table class="feasto-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td class="feasto-price">₹{{ item.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <div class="feasto-total">
+        <span>Total</span>
+        <strong>₹{{ total_price }}</strong>
+        <button type="button" class="btn btn-primary" id="rzp-button">Pay with Razorpay</button>
+    </div>
+
+    <script>
+        var options = {
+            "key": "{{ razorpay_key_id }}",
+            "amount": "{{ amount_paise }}",
+            "currency": "INR",
+            "name": "Feasto",
+            "description": "Order Payment",
+            "order_id": "{{ order_id }}",
+            "handler": function () {
+                alert("Payment Successful!");
+                window.location.href = "{% url 'orders' username %}";
+            },
+            "prefill": {
+                "name": "{{ username }}",
+                "email": "customer@example.com",
+                "contact": "9999999999"
+            },
+            "theme": { "color": "#ff6b35" }
+        };
+        var rzp = new Razorpay(options);
+        document.getElementById('rzp-button').onclick = function(e) {
+            rzp.open();
+            e.preventDefault();
+        }
+    </script>
+    {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <span class="feasto-pill">Hi, {{ username }}</span>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Pick a restaurant</h1>
+            <p>Each menu supports price filters, a shareable shortlist, and cart checkout.</p>
+        </section>
+
+        {% if restaurantList %}
+        <div class="feasto-grid">
+            {% for r in restaurantList %}
+            <article class="feasto-card">
+                <div class="feasto-card-media">
+                    <img src="{{ r.picture }}" alt="{{ r.name }}">
+                </div>
+                <div class="feasto-card-body">
+                    <h2 class="feasto-card-title">{{ r.name }}</h2>
+                    <div class="feasto-card-meta">
+                        <span>{{ r.cuisine }}</span>
+                        <span class="feasto-badge">★ {{ r.rating }}</span>
+                    </div>
+                    <p class="feasto-card-desc">Open the menu to explore dishes.</p>
+                    <div class="feasto-card-actions">
+                        <a class="btn btn-primary" href="{% url 'view_menu' r.id username %}">View menu</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="feasto-empty">No restaurants yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

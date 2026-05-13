@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your cart — Feasto</title>
+    {% load static %}
+    <link href="{% static 'feasto-complete.css' %}" rel="stylesheet">
+</head>
+<body class="feasto-app">
+    <div class="feasto-shell">
+        <header class="feasto-nav">
+            <a class="feasto-brand" href="{% url 'say-hello' %}">Feasto<span>.</span></a>
+            <span class="feasto-pill">{{ username }}</span>
+        </header>
+
+        <section class="feasto-hero">
+            <h1>Your cart</h1>
+            <p>Review items and continue to checkout.</p>
+        </section>
+
+        {% if itemList %}
+        <div class="feasto-table-wrap">
+            <table class="feasto-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in itemList %}
+                    <tr>
+                        <td><img src="{{ item.picture }}" alt=""></td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.description }}</td>
+                        <td class="feasto-price">₹{{ item.price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="feasto-total">
+            <span>Total</span>
+            <strong>₹{{ total_price }}</strong>
+            <form action="{% url 'checkout' username %}">
+                <button type="submit" class="btn btn-primary">Checkout</button>
+            </form>
+        </div>
+        {% else %}
+        <p class="feasto-empty">Your cart is empty.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
